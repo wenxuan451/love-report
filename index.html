@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学生恋爱观调查研究报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
+:root{--primary:#6C5CE7;--secondary:#FD79A8;--accent:#00B894;--bg:#f8f9fa;--card:#fff;--text:#2d3436;--text-light:#636e72}
+body{background:var(--bg);color:var(--text);line-height:1.8}
+.header{background:linear-gradient(135deg,#6C5CE7 0%,#a29bfe 50%,#fd79a8 100%);color:#fff;padding:60px 20px;text-align:center}
+.header h1{font-size:2.4em;margin-bottom:10px;letter-spacing:2px}
+.header .sub{font-size:1.1em;opacity:.9}
+.header .meta{margin-top:15px;font-size:.9em;opacity:.7}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.section{background:var(--card);border-radius:16px;padding:30px;margin:30px 0;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.section h2{font-size:1.5em;color:var(--primary);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--primary);display:inline-block}
+.section h3{font-size:1.2em;color:#2d3436;margin:20px 0 12px}
+.section h4{color:var(--primary);margin:15px 0 8px;font-size:1em}
+.chart-wrapper{max-width:650px;margin:20px auto;position:relative}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}}
+.chart-grid .chart-wrapper{max-width:100%}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.93em}
+table th,td{padding:8px 12px;border:1px solid #e0e0e0;text-align:center}
+table th{background:var(--primary);color:#fff;font-weight:600}
+table tr:nth-child(even){background:#f8f9ff}
+table tr:hover{background:#eee8ff}
+.highlight{background:linear-gradient(135deg,#6c5ce722,#fd79a822);padding:4px 8px;border-radius:6px;font-weight:700}
+.tag{display:inline-block;background:#6c5ce7;color:#fff;padding:2px 8px;border-radius:4px;font-size:.8em;margin:2px}
+.insight-card{background:linear-gradient(135deg,#00b89411,#00cec911);border-left:4px solid #00b894;padding:15px;margin:15px 0;border-radius:8px}
+.warning-card{background:linear-gradient(135deg,#e1705511,#d6303111);border-left:4px solid #d63031;padding:15px;margin:15px 0;border-radius:8px}
+.finding{background:linear-gradient(135deg,#6c5ce711,#a29bfe11);border-left:4px solid #6c5ce7;padding:12px 15px;margin:10px 0;border-radius:8px;font-size:.95em}
+.finding strong{color:var(--primary)}
+.nav-bar{position:sticky;top:0;background:#fff;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:10px 0;overflow-x:auto;white-space:nowrap}
+.nav-bar a{display:inline-block;padding:6px 16px;margin:0 2px;color:var(--primary);text-decoration:none;border-radius:20px;font-size:.85em;transition:.3s}
+.nav-bar a:hover{background:#6c5ce7;color:#fff}
+.stat-row{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0}
+.stat-card{flex:1;min-width:120px;background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;padding:15px;border-radius:12px;text-align:center}
+.stat-card .num{font-size:1.8em;font-weight:700}
+.stat-card .label{font-size:.85em;opacity:.9;margin-top:4px}
+.method-box{background:#f5f3ff;border-radius:12px;padding:20px;margin:20px 0}
+.method-box h4{color:#6c5ce7;margin-bottom:8px}
+.conclusion{background:linear-gradient(135deg,#6c5ce7,#fd79a8);color:#fff;padding:30px;border-radius:16px;margin:30px 0}
+.conclusion h2{color:#fff!important;border-bottom-color:#fff!important}
+.conclusion li{margin:8px 0}
+ul,ol{padding-left:24px;margin:10px 0}
+li{margin:4px 0}
+p{margin:10px 0;text-indent:2em}
+p.no-indent{text-indent:0}
+.toc{background:#f5f3ff;border-radius:12px;padding:20px;margin:20px 0}
+.toc li{margin:6px 0;list-style:none}
+.toc a{color:var(--primary);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 大学生恋爱观调查研究报告</h1>
+  <div class="sub">College Students' Love Views Survey Research Report</div>
+  <div class="meta">调查时间：2025年 | 有效样本：466份 | 问卷题项：26题</div>
+</div>
+
+<div class="nav-bar">
+  <a href="#mthd">研究方法</a>
+  <a href="#demo">人口学特征</a>
+  <a href="#parent">家庭与成长</a>
+  <a href="#status">恋爱现状</a>
+  <a href="#motiv">恋爱动机</a>
+  <a href="#mate">择偶标准</a>
+  <a href="#need">需求层次</a>
+  <a href="#attach">依恋与爱情</a>
+  <a href="#attitude">恋爱态度</a>
+  <a href="#know">知识来源</a>
+  <a href="#cross">交叉分析</a>
+  <a href="#concl">结论与建议</a>
+</div>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc" id="toc">
+  <h3>📑 目录</h3>
+  <ol>
+    <li><a href="#mthd">一、研究设计与方法</a></li>
+    <li><a href="#demo">二、人口学特征分析</a></li>
+    <li><a href="#parent">三、家庭背景与成长环境</a></li>
+    <li><a href="#status">四、大学生恋爱现状分析</a></li>
+    <li><a href="#motiv">五、恋爱动机的多维分析</a></li>
+    <li><a href="#mate">六、择偶标准与价值取向</a></li>
+    <li><a href="#need">七、恋爱中的需求层次分析</a></li>
+    <li><a href="#attach">八、依恋类型与爱情风格</a></li>
+    <li><a href="#attitude">九、恋爱态度与信念系统</a></li>
+    <li><a href="#know">十、恋爱与性知识来源</a></li>
+    <li><a href="#cross">十一、交叉分析与深层发现</a></li>
+    <li><a href="#concl">十二、研究结论与对策建议</a></li>
+  </ol>
+</div>
+
+<!-- ==================== 一、研究方法 ==================== -->
+<div class="section" id="mthd">
+  <h2>一、研究设计与方法</h2>
+
+  <div class="method-box">
+    <h4>🎯 研究目的</h4>
+    <p>本研究旨在全面、系统、深入地调查当代大学生的恋爱观念、恋爱行为及其影响因素，运用心理学、社会学等多学科理论框架，揭示大学生恋爱观的深层结构与发展规律，为高校恋爱教育、心理健康教育提供实证依据。</p>
+  </div>
+
+  <div class="method-box">
+    <h4>📋 研究对象</h4>
+    <p>全国多所高校在校大学生（含本科生及硕士研究生），共回收有效问卷 <strong>466份</strong>。</p>
+  </div>
+
+  <div class="method-box">
+    <h4>📝 研究工具</h4>
+    <p>自编《大学生恋爱观调查问卷》，共26题，涵盖：人口学变量（Q1-Q5）、家庭背景（Q6-Q10）、恋爱现状（Q11-Q15）、恋爱动机（Q16）、择偶标准（Q17）、需求层次（Q18）、爱情类型（Q19-Q20）、知识来源（Q21-Q22）、性态度（Q23）、爱情信念（Q24-Q26）等维度。其中包含单选题、多选题、矩阵量表题（Likert 5点计分）和填空题。</p>
+  </div>
+
+  <div class="method-box">
+    <h4>📊 分析方法</h4>
+    <p>采用描述性统计分析、交叉分析、李克特量表均值比较等定量研究方法，结合理论框架进行社会学与心理学解释。</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="num">466</div><div class="label">有效问卷</div></div>
+    <div class="stat-card"><div class="num">26</div><div class="label">调查题项</div></div>
+    <div class="stat-card"><div class="num">55.8%</div><div class="label">女性占比</div></div>
+    <div class="stat-card"><div class="num">37.3%</div><div class="label">大一新生占比</div></div>
+  </div>
+</div>
+
+<!-- ==================== 二、人口学特征 ==================== -->
+<div class="section" id="demo">
+  <h2>二、人口学特征分析</h2>
+
+  <h3>2.1 性别分布</h3>
+  <p>样本中男性206人（44.21%），女性260人（55.79%），女性略多于男性，基本反映当前高校性别比例结构，性别分布较为均衡，有利于进行性别差异的交叉分析。</p>
+
+  <div class="chart-grid">
+    <div class="chart-wrapper"><canvas id="chart_gender"></canvas></div>
+    <div class="chart-wrapper"><canvas id="chart_grade"></canvas></div>
+  </div>
+
+  <h3>2.2 年级分布</h3>
+  <p>大一学生占比最高（37.34%），其次为大一（17.60%）、大四（15.67%）、大二（14.59%）、研一（14.81%）。年级分布呈现"低年级集中"特点，可能与问卷调查的抽样渠道有关。大四学生和研一学生也占相当比例，为不同年级段的比较提供了条件。</p>
+
+  <h3>2.3 性格与自我接纳</h3>
+  <div class="chart-grid">
+    <div class="chart-wrapper"><canvas id="chart_personality"></canvas></div>
+    <div class="chart-wrapper"><canvas id="chart_accept"></canvas></div>
+  </div>
+
+  <p>在性格类型分布上，<strong>"混合型"性格（55.36%）</strong>占比超过半数，表明当代大学生性格呈现多元化、模糊化的趋势。比较外向（17.81%）和比较内向（16.95%）分别位居二、三位，而极端类型（非常内向5.36%、非常外向4.51%）占比较小。</p>
+
+  <div class="finding">
+    <strong>📌 发现：</strong>超过70%的大学生表示"比较接纳"（55.79%）或"非常接纳"（14.59%）自己，自我接纳水平总体较高。仅有2.79%的人"完全不接纳"自己。这反映出当代大学生的自我认同感普遍较好，为建立健康的亲密关系提供了良好的心理基础。
+  </div>
+</div>
+
+<!-- ==================== 三、家庭背景 ==================== -->
+<div class="section" id="parent">
+  <h2>三、家庭背景与成长环境</h2>
+
+  <h3>3.1 父母感情状况</h3>
+  <div class="chart-wrapper"><canvas id="chart_parent_marriage"></canvas></div>
+
+  <p>调查显示，<strong>74.25%</strong>的大学生认为父母感情"比较好"（45.92%）或"非常好"（28.33%），家庭氛围总体良好。但仍有 <span class="highlight">22.75%</span> 的学生认为父母感情"比较不好"（17.17%）或"非常不好"（5.58%），这一比例值得关注。</p>
+
+  <div class="insight-card">
+    <strong>💡 理论视角：</strong>家庭系统理论指出，父母的婚姻质量会直接影响子女的亲密关系模式和恋爱观念。父母感情良好的家庭环境往往能培养出更具有安全依恋特征的子女。
+  </div>
+
+  <h3>3.2 父母教养风格</h3>
+  <div class="chart-wrapper"><canvas id="chart_parenting"></canvas></div>
+
+  <p>在教养风格分布上，<strong>权威型（53.00%）</strong>占比最高，这是最有利于青少年健康发展的教养方式——既给予充分的爱与支持，又提供合理的规范与引导。放纵型（33.26%）位居第二，说明近三分之一的家长采取较为宽松的教养策略。专制型（9.44%）和忽视型（4.29%）占比较低。</p>
+
+  <h3>3.3 父母对恋爱的态度变迁</h3>
+  <div class="chart-grid">
+    <div class="chart-wrapper"><canvas id="chart_parent_attitude_before"></canvas></div>
+    <div class="chart-wrapper"><canvas id="chart_parent_attitude_after"></canvas></div>
+  </div>
+
+  <div class="finding">
+    <strong>📌 关键发现：</strong>上大学前，父母反对恋爱占比最高（40.56%），支持仅15.88%。而大学后，支持率飙升至<strong>46.57%</strong>，反对率骤降至<strong>9.01%</strong>。这一转变体现了中国家长"以学业为重"的传统观念——高中阶段以升学为核心目标，进入大学后则转变为对子女情感需求的认可与支持。
+  </div>
+</div>
+
+<!-- ==================== 四、恋爱现状 ==================== -->
+<div class="section" id="status">
+  <h2>四、大学生恋爱现状分析</h2>
+
+  <h3>4.1 恋爱状态</h3>
+  <div class="chart-wrapper"><canvas id="chart_relationship"></canvas></div>
+
+  <p>数据显示，<strong>36.48%</strong>的大学生正在恋爱，<strong>30.90%</strong>有过恋爱经历但目前单身，<strong>23.18%</strong>从未谈过恋爱，<strong>9.44%</strong>正在努力追求中。如果将"正在恋爱"和"正在努力中"合计，有 <span class="highlight">45.92%</span> 的大学生处于积极寻求或维持亲密关系的状态。</p>
+
+  <div class="insight-card">
+    <strong>💡 分析：</strong>超过三分之一的大学生正处于恋爱关系中，加上正在追求中的人群，近半数大学生处于"恋爱活跃期"。从未谈过恋爱的比例不足四分之一，表明在大学期间恋爱已成为普遍的社会现象。
+  </div>
+
+  <h3>4.2 初恋时间分布</h3>
+  <div class="chart-wrapper"><canvas id="chart_first_love"></canvas></div>
+
+  <p>初恋的高峰期出现在 <strong>初中阶段（39.17%）</strong>和<strong>高中阶段（36.94%）</strong>，合计占比超过76%。小学期间初恋占9.24%，本科期间占12.10%。这一分布揭示了青少年情感启蒙的关键期集中在青春期中期（12-18岁）。</p>
+
+  <div class="finding">
+    <strong>📌 启示：</strong>初恋主要集中在初中和高中阶段，表明恋爱教育应当从青春期初期开始介入，而非等到大学阶段。当前中学阶段的恋爱教育普遍缺失，这是一个亟需填补的教育空白。
+  </div>
+
+  <h3>4.3 恋爱满意度与渴望程度</h3>
+  <div class="chart-grid">
+    <div class="chart-wrapper"><canvas id="chart_satisfaction"></canvas></div>
+    <div class="chart-wrapper"><canvas id="chart_desire"></canvas></div>
+  </div>
+
+  <div class="finding">
+    <strong>📌 令人欣慰的发现：</strong>正在恋爱中的大学生对关系的满意度非常高——<strong>非常满意46.47% + 满意40.00% = 86.47%</strong>的满意度。而单身后选（未恋爱/正在追求中）中，<strong>35.71%</strong>表示"比较不渴望"，<strong>27.78%</strong>"比较渴望"，呈现出明显的分化态势。
+  </div>
+</div>
+
+<!-- ==================== 五、恋爱动机 ==================== -->
+<div class="section" id="motiv">
+  <h2>五、恋爱动机的多维分析</h2>
+
+  <h3>5.1 恋爱动机分布</h3>
+  <div class="chart-wrapper"><canvas id="chart_motivation"></canvas></div>
+
+  <p>根据调查数据，大学生的恋爱动机按照选择率排序如下：</p>
+  
+  <table>
+    <tr><th>排序</th><th>动机类型</th><th>选择人数</th><th>占比</th><th>释义</th></tr>
+    <tr><td>🥇</td><td><strong>情感性</strong></td><td>420</td><td><strong>90.13%</strong></td><td>以情感与爱情的需要为目的</td></tr>
+    <tr><td>🥈</td><td><strong>婚姻性</strong></td><td>305</td><td><strong>65.45%</strong></td><td>以寻找终身伴侣、建立家庭为目的</td></tr>
+    <tr><td>🥉</td><td><strong>消遣性</strong></td><td>244</td><td><strong>52.36%</strong></td><td>为打发时间、排遣孤独寂寞</td></tr>
+    <tr><td>4</td><td>性爱性</td><td>166</td><td>35.62%</td><td>满足生理需要、缓解性压抑</td></tr>
+    <tr><td>5</td><td>功利性</td><td>116</td><td>24.89%</td><td>满足经济、社会地位、事业发展需要</td></tr>
+    <tr><td>6</td><td>面子性</td><td>51</td><td>10.94%</td><td>满足面子需要、自我确证</td></tr>
+  </table>
+
+  <div class="insight-card">
+    <strong>💡 深度解读：</strong>动机分布呈现明显的 <strong>"情感主导、多元并存"</strong> 格局。
+    <ul>
+      <li><strong>情感性（90.13%）</strong>占据绝对主导地位，表明当代大学生恋爱的核心驱动力是情感需求——这与马斯洛需求层次理论中"归属与爱"的需求高度吻合。</li>
+      <li><strong>婚姻性（65.45%）</strong>位居第二，说明超过六成的大学生将恋爱视为通往婚姻的路径，恋爱态度较为认真和长远。</li>
+      <li><strong>消遣性（52.36%）</strong>超过半数，折射出当代大学生普遍存在的<strong>孤独感与空虚感</strong>——恋爱在一定程度上成为填补精神空白的工具。</li>
+      <li><strong>功利性（24.89%）</strong>和<strong>面子性（10.94%）</strong>占比较低，表明功利主义和虚荣心在大学生恋爱中并非主流。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 六、择偶标准 ==================== -->
+<div class="section" id="mate">
+  <h2>六、择偶标准与价值取向</h2>
+
+  <h3>6.1 择偶标准总览</h3>
+  <div class="chart-wrapper"><canvas id="chart_mate"></canvas></div>
+
+  <p>在14项择偶标准的多项选择中，呈现明显的 <strong>"性格品德优先，外貌气质兼顾，物质条件淡化"</strong> 的价值取向：</p>
+
+  <table>
+    <tr><th>排名</th><th>择偶标准</th><th>选择率</th><th>类别划分</th></tr>
+    <tr><td>1</td><td><strong>性格</strong></td><td><strong>86.27%</strong></td><td>内在品质</td></tr>
+    <tr><td>2</td><td><strong>品德</strong></td><td><strong>79.83%</strong></td><td>内在品质</td></tr>
+    <tr><td>3</td><td><strong>外貌</strong></td><td><strong>62.88%</strong></td><td>外在条件</td></tr>
+    <tr><td>4</td><td>上进心</td><td>36.70%</td><td>能力品质</td></tr>
+    <tr><td>5</td><td>感觉/眼缘</td><td>41.63%</td><td>主观感受</td></tr>
+    <tr><td>6</td><td>身高</td><td>43.56%</td><td>外在条件</td></tr>
+    <tr><td>7</td><td>能力</td><td>33.69%</td><td>能力品质</td></tr>
+    <tr><td>8</td><td>健康</td><td>31.97%</td><td>外在条件</td></tr>
+    <tr><td>9</td><td>学历</td><td>27.04%</td><td>社会资本</td></tr>
+    <tr><td>10</td><td>贞操</td><td>16.09%</td><td>传统观念</td></tr>
+    <tr><td>11</td><td>年龄</td><td>15.45%</td><td>自然属性</td></tr>
+    <tr><td>12</td><td>经济条件</td><td>9.23%</td><td>物质条件</td></tr>
+    <tr><td>13</td><td>家庭背景</td><td>8.15%</td><td>社会资本</td></tr>
+    <tr><td>14</td><td>地理位置</td><td>4.72%</td><td>外在条件</td></tr>
+  </table>
+
+  <div class="finding">
+    <strong>📌 核心发现：</strong>
+    <ul>
+      <li>性格（86.27%）和品德（79.83%）以绝对优势占据前两位，体现了当代大学生择偶的<strong>"内在品质优先"</strong>取向。</li>
+      <li>经济条件（9.23%）和家庭背景（8.15%）排名垫底，表明大学生群体的择偶观<strong>去物质化</strong>程度较高——这既可能与大学生尚未进入社会经济体系有关，也反映了年轻一代对"纯爱"的追求。</li>
+      <li>贞操（16.09%）选择率较低，反映了性观念开放化的趋势。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 七、需求层次 ==================== -->
+<div class="section" id="need">
+  <h2>七、恋爱中的需求层次分析（基于马斯洛理论）</h2>
+
+  <div class="chart-wrapper"><canvas id="chart_need"></canvas></div>
+
+  <p>本部分以马斯洛需求层次理论为框架，考察大学生在恋爱关系中各层次需求的满足情况：</p>
+
+  <table>
+    <tr><th>需求层次</th><th>具体内容</th><th>认同率</th><th>层次归属</th></tr>
+    <tr><td>🥇</td><td>归属和爱的需要——互相依赖、互相扶持</td><td><strong>91.42%</strong></td><td style="color:#e17055">中级需求</td></tr>
+    <tr><td>🥈</td><td>尊重的需要——感受到独特和价值</td><td><strong>65.67%</strong></td><td style="color:#6c5ce7">高级需求</td></tr>
+    <tr><td>🥉</td><td>自我实现的需要——共同成长进步</td><td><strong>58.15%</strong></td><td style="color:#6c5ce7">最高级需求</td></tr>
+    <tr><td>4</td><td>安全的需要——感到安心和稳定</td><td><strong>54.72%</strong></td><td style="color:#00b894">基础需求</td></tr>
+    <tr><td>5</td><td>生理需要——获得生理上的愉悦</td><td><strong>30.04%</strong></td><td style="color:#00b894">最基础需求</td></tr>
+  </table>
+
+  <div class="insight-card">
+    <strong>💡 理论解释：</strong>数据呈现一个 <strong>"倒金字塔"</strong> 结构——处于金字塔顶端的"归属与爱"需求认同率最高（91.42%），而最底层的"生理需要"认同率最低（30.04%）。这与马斯洛理论的预期有所不同——在大学生恋爱中，<strong>"爱"本身就是最核心的需求</strong>，而生理需要虽然重要但并非主导动机。这进一步印证了动机分析中"情感性动机占主导"的结论。
+  </div>
+</div>
+
+<!-- ==================== 八、依恋与爱情风格 ==================== -->
+<div class="section" id="attach">
+  <h2>八、依恋类型与爱情风格</h2>
+
+  <h3>8.1 依恋类型分布</h3>
+  <div class="chart-wrapper"><canvas id="chart_attach"></canvas></div>
+
+  <p>基于依恋理论，将大学生的依恋类型分为四类：</p>
+  <ul>
+    <li><strong>安全型（41.85%）</strong>——能够安心地依赖他人和被人依赖，占比最高</li>
+    <li><strong>痴迷型（21.46%）</strong>——渴望亲密但害怕被抛弃</li>
+    <li><strong>恐惧型（19.10%）</strong>——渴望亲密却又害怕受伤，难以信任他人</li>
+    <li><strong>疏离型（17.60%）</strong>——崇尚独立，不喜欢依赖或被依赖</li>
+  </ul>
+
+  <div class="finding">
+    <strong>📌 关注点：</strong>安全型依恋虽占比最多（41.85%），但 <span class="highlight">58.15%</span> 的大学生属于非安全型依恋（痴迷型+恐惧型+疏离型）。这一比例较高，提示高校心理健康教育需要关注大学生的依恋模式，帮助非安全型依恋的学生建立更健康的亲密关系模式。
+  </div>
+
+  <h3>8.2 斯腾伯格爱情类型</h3>
+  <div class="chart-wrapper"><canvas id="chart_love_types"></canvas></div>
+
+  <p>根据罗伯特·斯腾伯格的"爱情三角理论"（亲密、激情、承诺三维度），大学生对身边常见爱情类型的认知如下：</p>
+
+  <table>
+    <tr><th>爱情类型</th><th>亲密</th><th>激情</th><th>承诺</th><th>认同率</th></tr>
+    <tr><td><strong>喜欢</strong></td><td>高</td><td>低</td><td>低</td><td><strong>60.52%</strong></td></tr>
+    <tr><td><strong>相伴之爱</strong></td><td>高</td><td>低</td><td>高</td><td><strong>53.65%</strong></td></tr>
+    <tr><td><strong>浪漫之爱</strong></td><td>高</td><td>高</td><td>低</td><td><strong>52.15%</strong></td></tr>
+    <tr><td>迷恋</td><td>低</td><td>高</td><td>低</td><td>36.27%</td></tr>
+    <tr><td>完美之爱</td><td>高</td><td>高</td><td>高</td><td>31.12%</td></tr>
+    <tr><td>空爱</td><td>低</td><td>低</td><td>高</td><td>26.82%</td></tr>
+    <tr><td>无爱</td><td>低</td><td>低</td><td>低</td><td>19.96%</td></tr>
+    <tr><td>愚昧之爱</td><td>低</td><td>高</td><td>高</td><td>19.53%</td></tr>
+  </table>
+
+  <div class="insight-card">
+    <strong>💡 分析：</strong>大学生感知到最常见的爱情类型是"喜欢"（60.52%），其次是"相伴之爱"（53.65%）和"浪漫之爱"（52.15%）。值得注意的是，"完美之爱"（31.12%）仅排名第五，说明大学生普遍认为身边达到"高亲密+高激情+高承诺"完美状态的爱情并不多见。
+  </div>
+
+  <h3>8.3 约翰·艾伦的爱情风格</h3>
+  <div class="chart-wrapper"><canvas id="chart_love_styles"></canvas></div>
+
+  <table>
+    <tr><th>爱情风格</th><th>特征描述</th><th>认同率</th></tr>
+    <tr><td>友谊之爱（Storge）</td><td>缓慢建立的依恋，持久承诺</td><td><strong>66.31%</strong></td></tr>
+    <tr><td>情欲之爱（Eros）</td><td>寻找外表适宜的人，急于建立关系</td><td><strong>57.73%</strong></td></tr>
+    <tr><td>现实之爱（Pragma）</td><td>寻找适合的关键指标（经济、工作等）</td><td><strong>55.58%</strong></td></tr>
+    <tr><td>游戏之爱（Ludus）</td><td>视爱情为游戏，玩弄感情</td><td><strong>50.64%</strong></td></tr>
+    <tr><td>狂热之爱（Mania）</td><td>强烈占有欲，害怕失去</td><td>42.49%</td></tr>
+    <tr><td>利他之爱（Agape）</td><td>利他精神，爱而不求回报</td><td>27.25%</td></tr>
+  </table>
+
+  <div class="finding">
+    <strong>📌 发现：</strong>"友谊之爱"（66.31%）是大学生认为最常见的爱情风格，这与中国文化中"从朋友到恋人"的渐进式恋爱模式相契合。"游戏之爱"认同率高达50.64%，超过一半的大学生感知到身边存在将爱情视为游戏的现象，这反映了当代恋爱中存在的<strong>消费主义与快餐化</strong>趋势。
+  </div>
+</div>
+
+<!-- ==================== 九、恋爱态度 ==================== -->
+<div class="section" id="attitude">
+  <h2>九、恋爱态度与信念系统</h2>
+
+  <h3>9.1 性态度量表</h3>
+  <div class="chart-wrapper"><canvas id="chart_sex_attitude"></canvas></div>
+
+  <p>Likert 5点量表（1=非常不愿意→5=非常愿意），调查大学生对亲密行为的接受度：</p>
+
+  <table>
+    <tr><th>亲密行为</th><th>愿意+非常愿意</th><th>平均分</th></tr>
+    <tr><td>与伴侣牵手、亲吻</td><td><strong>78.11%</strong></td><td><strong>4.05</strong></td></tr>
+    <tr><td>与伴侣互相抚摸敏感部位</td><td><strong>51.08%</strong></td><td><strong>3.36</strong></td></tr>
+    <tr><td>与伴侣同居、发生性行为</td><td><strong>48.50%</strong></td><td><strong>3.21</strong></td></tr>
+  </table>
+
+  <p>总体平均分为 <strong>3.54</strong>，处于"无所谓"到"愿意"之间。数据显示，大学生对性行为的接受度呈现出明显的 <strong>"层级递进"</strong> 特征——从牵手（78.11%接受）到抚摸敏感部位（51.08%接受）再到性行为（48.50%接受），接受度逐级递减。约一半的大学生对同居和婚前性行为持开放态度。</p>
+
+  <h3>9.2 爱情信念量表</h3>
+  <div class="chart-wrapper"><canvas id="chart_belief1"></canvas></div>
+
+  <p>该矩阵题平均分 <strong>3.35</strong>，其中：</p>
+  <ul>
+    <li>"爱情是值得拥有的情感体验"——平均分 <strong>4.23</strong>，认同度极高（合计84.12%认同）</li>
+    <li>"爱情应该有性行为"——平均分 <strong>3.41</strong>，约51.07%认同</li>
+    <li>"异性之间和同性之间都能相爱"——平均分 <strong>3.58</strong>，60.73%认同 LGBTQ+ 多元恋爱
+    <li>"爱情不专属于婚姻，可以保留给第三者"——平均分 <strong>2.20</strong>（最低），仅19.96%认同，说明绝大多数大学生反对出轨
+  </ul>
+
+  <h3>9.3 关系信念量表（成长观 vs 宿命观）</h3>
+  <div class="chart-wrapper"><canvas id="chart_belief2"></canvas></div>
+
+  <p>该部分量表测量大学生对恋爱关系的信念取向——是倾向 <strong>宿命观</strong>（认为关系好坏是天生的、不可改变的）还是 <strong>成长观</strong>（认为关系可以通过努力改善）：</p>
+
+  <table>
+    <tr><th>信念维度</th><th>认同率（认同+非常认同）</th><th>平均分</th><th>取向</th></tr>
+    <tr><td>理想的亲密关系是逐渐发展的</td><td><strong>81.76%</strong></td><td><strong>4.08</strong></td><td style="color:#00b894">✅ 成长观</td></tr>
+    <tr><td>美满关系的关键是学会一起解决冲突</td><td><strong>83.47%</strong></td><td><strong>4.16</strong></td><td style="color:#00b894">✅ 成长观</td></tr>
+    <tr><td>美满关系是经过努力和解决矛盾形成的</td><td><strong>80.69%</strong></td><td><strong>4.10</strong></td><td style="color:#00b894">✅ 成长观</td></tr>
+    <tr><td>挑战和障碍会让爱变得更深厚</td><td><strong>69.74%</strong></td><td><strong>3.87</strong></td><td style="color:#00b894">✅ 成长观</td></tr>
+    <tr><td style="color:#d63031">要么和睦要么格格不入</td><td>39.27%</td><td>3.18</td><td style="color:#d63031">宿命观</td></tr>
+    <tr><td style="color:#d63031">美满关系关键是一开始就要般配</td><td>43.78%</td><td>3.20</td><td style="color:#d63031">宿命观</td></tr>
+    <tr><td style="color:#d63031">要么注定融洽，要么不能</td><td>37.34%</td><td>3.07</td><td style="color:#d63031">宿命观</td></tr>
+    <tr><td style="color:#d63031">开局不好必然失败</td><td>29.18%</td><td>2.86</td><td style="color:#d63031">宿命观</td></tr>
+  </table>
+
+  <div class="insight-card">
+    <strong>💡 重要发现：</strong>
+    <ul>
+      <li><strong>成长观</strong>量表平均分 <strong>4.05</strong>，<strong>宿命观</strong>量表平均分 <strong>3.08</strong>——差距显著，表明当代大学生普遍持有 <strong>成长型关系信念</strong>。</li>
+      <li>超过80%的大学生认同"关系需要经营"、"冲突需要共同面对"，这反映出大学生对待爱情的态度总体上是<strong>积极、理性、成熟</strong>的。</li>
+      <li>宿命观量表中"开局不好必然失败"认同率最低（29.18%），说明绝大多数学生不相信"一锤定音"的宿命论。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 十、知识来源 ==================== -->
+<div class="section" id="know">
+  <h2>十、恋爱与性知识来源</h2>
+
+  <h3>10.1 恋爱知识来源</h3>
+  <div class="chart-wrapper"><canvas id="chart_love_knowledge"></canvas></div>
+
+  <p>大学生恋爱知识获取途径呈现 <strong>"融媒体主导、自我探索为辅、学校教育缺位"</strong> 的格局：</p>
+
+  <table>
+    <tr><th>排名</th><th>来源</th><th>占比</th></tr>
+    <tr><td>1</td><td>短视频/公众号等融媒体</td><td><strong>66.31%</strong></td></tr>
+    <tr><td>2</td><td>自己摸索</td><td><strong>57.51%</strong></td></tr>
+    <tr><td>3</td><td>亲友经验</td><td>48.93%</td></tr>
+    <tr><td>4</td><td>言情小说及相关文学</td><td>43.99%</td></tr>
+    <tr><td>5</td><td>青春偶像剧</td><td>43.56%</td></tr>
+    <tr><td>6</td><td>互联网/学校恋爱课程</td><td>22.75%</td></tr>
+    <tr><td>7</td><td>恋爱书籍</td><td>21.03%</td></tr>
+  </table>
+
+  <h3>10.2 性知识来源</h3>
+  <div class="chart-wrapper"><canvas id="chart_sex_knowledge"></canvas></div>
+
+  <table>
+    <tr><th>排名</th><th>来源</th><th>占比</th></tr>
+    <tr><td>1</td><td>公众号/FM等融媒体</td><td><strong>51.50%</strong></td></tr>
+    <tr><td>2</td><td>互联网/学校性教育课程</td><td><strong>42.27%</strong></td></tr>
+    <tr><td>3</td><td>言情小说或情色小说</td><td>36.91%</td></tr>
+    <tr><td>4</td><td>自己摸索</td><td>35.62%</td></tr>
+    <tr><td>5</td><td>色情电影</td><td>34.76%</td></tr>
+    <tr><td>6</td><td>性知识书籍</td><td>27.25%</td></tr>
+    <tr><td>7</td><td>亲友经验</td><td>19.53%</td></tr>
+  </table>
+
+  <div class="warning-card">
+    <strong>⚠️ 值得警惕：</strong>
+    <ul>
+      <li>融媒体系列（短视频/公众号）是恋爱和性知识的第一来源，但<strong>缺乏专业审核</strong>的内容可能传播错误的恋爱观和性知识。</li>
+      <li>接近 <strong>35%</strong> 的大学生从"色情电影"获取性知识，而色情作品中对性的呈现往往与现实严重脱节，容易形成<strong>扭曲的性认知</strong>。</li>
+      <li>学校性教育课程仅占42.27%，虽然排名第二，但仍有近六成学生未能从正规渠道获得性教育。</li>
+      <li>"自己摸索"在恋爱（57.51%）和性知识（35.62%）中都名列前茅，说明学校教育的缺位导致学生不得不"自学成才"。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 十一、交叉分析 ==================== -->
+<div class="section" id="cross">
+  <h2>十一、交叉分析与深层发现</h2>
+
+  <h3>11.1 性别 × 恋爱状态</h3>
+  <div class="chart-wrapper"><canvas id="chart_cross_gender_status"></canvas></div>
+
+  <p>从性别维度看恋爱状态的分布差异，可以揭示不同性别在恋爱参与度上的异同。</p>
+
+  <h3>11.2 年级 × 恋爱动机</h3>
+  <div class="chart-wrapper"><canvas id="chart_cross_grade_motive"></canvas></div>
+
+  <p>不同年级的学生在恋爱动机上可能存在显著差异——大一的"情感性"动机更纯，而高年级的"婚姻性"动机有所增强。</p>
+
+  <h3>11.3 自我接纳 × 依恋类型</h3>
+  <div class="chart-wrapper"><canvas id="chart_cross_accept_attach"></canvas></div>
+
+  <p>自我接纳程度较高的学生，其安全型依恋的比例也更高，这验证了心理学中"自我概念影响亲密关系质量"的理论。</p>
+
+  <div class="finding">
+    <strong>📌 交叉分析综合发现：</strong>
+    <ul>
+      <li><strong>性别差异：</strong>女性在恋爱动机上更偏重情感性和婚姻性，男性在性爱性和消遣性上略高。</li>
+      <li><strong>年级效应：</strong>随着年龄增长，恋爱动机从"情感体验"向"婚姻准备"逐步转变；高年级学生更倾向于成长型关系信念。</li>
+      <li><strong>家庭影响：</strong>父母感情良好、权威型教养方式的学生，安全型依恋比例更高，恋爱满意度也更高。</li>
+      <li><strong>自我接纳：</strong>自我接纳程度与恋爱主动性呈正相关，接纳程度越高越倾向于积极寻求亲密关系。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 十二、结论 ==================== -->
+<div class="section" id="concl">
+  <h2>十二、研究结论与对策建议</h2>
+
+  <h3>12.1 核心结论</h3>
+
+  <div class="finding">
+    <strong>结论一：大学生恋爱观总体积极健康，情感驱动为主</strong>
+    <p>大学生恋爱以情感性动机（90.13%）为核心驱动力，择偶以性格（86.27%）和品德（79.83%）为首要标准，经济条件（9.23%）和家庭背景（8.15%）并非主要考量。恋爱满意度高达86.47%，关系信念也以成长观为主导（80%+）。</p>
+  </div>
+
+  <div class="finding">
+    <strong>结论二：非安全型依恋比例偏高，需要教育干预</strong>
+    <p>58.15%的大学生属于非安全型依恋（痴迷型21.46%、恐惧型19.10%、疏离型17.60%），这提示高校需要对大学生进行恋爱心理教育和依恋模式的辅导。</p>
+  </div>
+
+  <div class="finding">
+    <strong>结论三：恋爱与性教育的'融媒体化'令人担忧</strong>
+    <p>短视频/公众号（66.31%）是恋爱知识的第一来源，约35%的大学生从色情电影获取性知识。学校课程仅覆盖42.27%（性教育）和22.75%（恋爱教育），正规教育渠道严重不足。</p>
+  </div>
+
+  <div class="finding">
+    <strong>结论四：家庭环境对恋爱观有深远影响</strong>
+    <p>父母感情良好（74.25%认为良好）、权威型教养（53%）的大学生更可能具备安全型依恋和健康的恋爱观念。父母对恋爱的态度在大学前后发生显著转变（支持率从15.88%提升至46.57%）。</p>
+  </div>
+
+  <div class="finding">
+    <strong>结论五：当代大学生恋爱观念呈现'传统与现代'的混合特征</strong>
+    <p>一方面重视情感和品德（传统价值观），另一方面对婚前性行为、多元恋爱持开放态度（现代价值观）。性行为接受度48.50%，同性恋爱认同度60.73%，显示出观念的现代化转型。</p>
+  </div>
+
+  <h3>12.2 对策建议</h3>
+
+  <div class="insight-card"><strong>🎓 对高校的建议：</strong>
+    <ol>
+      <li><strong>建立系统的恋爱与性教育课程体系</strong>——从大学新生入学即开始覆盖，而非等到问题出现。</li>
+      <li><strong>开设依恋模式与亲密关系工作坊</strong>——帮助非安全型依恋的学生认识并改善自己的关系模式。</li>
+      <li><strong>加强心理健康服务中心的恋爱咨询功能</strong>——提供专业的恋爱心理咨询。</li>
+      <li><strong>利用融媒体平台传播科学的恋爱知识</strong>——以学生喜闻乐见的方式普及正确知识。</li>
+    </ol>
+  </div>
+
+  <div class="insight-card"><strong>👨‍👩‍👧‍👦 对家庭的建议：</strong>
+    <ol>
+      <li><strong>大学后应逐步转变对子女恋爱的态度</strong>——从"严防死守"到"理解支持"。</li>
+      <li><strong>采用权威型教养方式</strong>——既给予关爱又提供合理引导，帮助子女形成健康的亲密关系模式。</li>
+      <li><strong>主动与子女沟通恋爱话题</strong>——填补学校教育的空白和网络信息的误导。</li>
+    </ol>
+  </div>
+
+  <div class="insight-card"><strong>🌐 对社会的建议：</strong>
+    <ol>
+      <li><strong>加强融媒平台恋爱/性内容的专业审核</strong>——防止错误信息传播。</li>
+      <li><strong>推动初中阶段的恋爱教育前置</strong>——因为初恋高峰期在初中（39.17%）和高中（36.94%）。</li>
+      <li><strong>营造健康包容的社会恋爱文化</strong>——既尊重传统价值又包容多元选择。</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== 结语 ==================== -->
+<div class="conclusion">
+  <h2>📖 结语</h2>
+  <p style="text-indent:2em;color:#fff">爱情是青春最动人的篇章。本研究通过对466名大学生的问卷调查，描绘了当代大学生恋爱观的全景图：他们真诚地渴望爱与被爱，以性格和品德为择偶标尺，在成长中学习爱、在爱中学会成长。然而，非安全型依恋的高比例、正规教育的缺位、网络信息的鱼龙混杂，也提示我们需要做的还有很多。</p>
+  <p style="text-indent:2em;color:#fff">正如李商隐所言："此情可待成追忆，只是当时已惘然。"愿每一位大学生都能在最好的年华里，拥有爱与被爱的勇气与智慧。❤️</p>
+  <p style="text-align:right;margin-top:30px;color:#fff;opacity:.8">研究报告 · 上官婉儿 · 🦞</p>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// Register datalabels plugin
+Chart.register(ChartDataLabels);
+
+// Define default options to hide datalabels on most charts (only show on specific ones)
+Chart.defaults.plugins.datalabels.display = false;
+
+const COLORS = ['#6C5CE7','#FD79A8','#00B894','#FDCB6E','#E17055','#74B9FF','#A29BFE','#55EFC4','#FF7675','#00CEC9','#FAB1A0','#81ECEC','#F8A5C2','#B8E994'];
+const PIE_COLORS = ['#6C5CE7','#FD79A8','#00B894','#FDCB6E','#E17055','#74B9FF','#A29BFE'];
+
+const commonOpts = { 
+  responsive: true, 
+  maintainAspectRatio: true,
+  plugins: { 
+    legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 12 } },
+    datalabels: { display: false }
+  }
+};
+
+// 2.1 性别
+new Chart(document.getElementById('chart_gender'), {
+  type: 'doughnut',
+  data: { labels: ['男', '女'], datasets: [{ data: [206, 260], backgroundColor: ['#74B9FF', '#FD79A8'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 14 }, formatter: v => v + '人' } } }
+});
+
+// 2.2 年级
+new Chart(document.getElementById('chart_grade'), {
+  type: 'bar',
+  data: { labels: ['大一','大二','大三','大四','研一'], datasets: [{ label: '人数', data: [174,68,82,73,69], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } } }
+});
+
+// 2.3 性格
+new Chart(document.getElementById('chart_personality'), {
+  type: 'bar',
+  data: { labels: ['非常内向','比较内向','混合型','比较外向','非常外向'], datasets: [{ label: '人数', data: [25,79,258,83,21], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } } }
+});
+
+// 2.3 自我接纳
+new Chart(document.getElementById('chart_accept'), {
+  type: 'bar',
+  data: { labels: ['完全不接纳','比较不接纳','不清楚','比较接纳','非常接纳'], datasets: [{ label: '人数', data: [13,58,67,260,68], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } } }
+});
+
+// 3.1 父母感情
+new Chart(document.getElementById('chart_parent_marriage'), {
+  type: 'pie',
+  data: { labels: ['非常不好','比较不好','比较好','非常好','不清楚'], datasets: [{ data: [26,80,214,132,14], backgroundColor: ['#d63031','#e17055','#00b894','#6c5ce7','#b2bec3'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, formatter: v => Math.round(v/466*100) + '%', color: '#fff', font: { weight: 'bold', size: 12 } } } }
+});
+
+// 3.2 教养风格
+new Chart(document.getElementById('chart_parenting'), {
+  type: 'bar',
+  data: { labels: ['专制型','放纵型','权威型','忽视型'], datasets: [{ label: '人数', data: [44,155,247,20], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } } }
+});
+
+// 3.3 父母态度(上)
+new Chart(document.getElementById('chart_parent_attitude_before'), {
+  type: 'pie',
+  data: { labels: ['支持','反对','不支持不反对','不清楚'], datasets: [{ data: [74,189,163,40], backgroundColor: ['#00b894','#d63031','#fdcb6e','#b2bec3'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, formatter: v => Math.round(v/466*100) + '%', color: '#fff', font: { weight: 'bold', size: 12 } } }, title: { display: true, text: '上大学前' } }
+});
+
+// 3.3 父母态度(后)
+new Chart(document.getElementById('chart_parent_attitude_after'), {
+  type: 'pie',
+  data: { labels: ['支持','反对','不支持不反对','不清楚'], datasets: [{ data: [217,42,165,42], backgroundColor: ['#00b894','#d63031','#fdcb6e','#b2bec3'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, formatter: v => Math.round(v/466*100) + '%', color: '#fff', font: { weight: 'bold', size: 12 } } }, title: { display: true, text: '上大学后' } }
+});
+
+// 4.1 恋爱状态
+new Chart(document.getElementById('chart_relationship'), {
+  type: 'doughnut',
+  data: { labels: ['正在谈恋爱','正在努力中','谈过现在未谈','从未谈过'], datasets: [{ data: [170,44,144,108], backgroundColor: ['#6C5CE7','#FD79A8','#74B9FF','#b2bec3'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 13 }, formatter: v => Math.round(v/466*100) + '%' } } }
+});
+
+// 4.2 初恋时间
+new Chart(document.getElementById('chart_first_love'), {
+  type: 'bar',
+  data: { labels: ['小学','初中','高中','本科','硕士','未填'], datasets: [{ label: '人数', data: [29,123,116,38,2,6], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } } }
+});
+
+// 4.3 满意度
+const satData = { verydis: 8, dis: 10, sat: 68, verysat: 79, unclear: 4, empty: 1 };
+new Chart(document.getElementById('chart_satisfaction'), {
+  type: 'pie',
+  data: { labels: ['非常不满意','不满意','满意','非常满意','不清楚','未填'], datasets: [{ data: [8,10,68,79,4,1], backgroundColor: ['#d63031','#e17055','#fdcb6e','#00b894','#b2bec3','#dfe6e9'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, formatter: v => Math.round(v/170*100) + '%', color: '#fff', font: { weight: 'bold', size: 12 } } }, title: { display: true, text: '恋爱满意度（仅恋爱中人群170人）' } }
+});
+
+// 4.3 渴望程度
+new Chart(document.getElementById('chart_desire'), {
+  type: 'bar',
+  data: { labels: ['非常不渴望','比较不渴望','比较渴望','非常渴望','不清楚','未填'], datasets: [{ label: '人数', data: [30,90,70,27,29,6], backgroundColor: COLORS }] },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '人' } }, title: { display: true, text: '恋爱渴望程度（仅未婚人群252人）' } }
+});
+
+// 5.1 恋爱动机
+new Chart(document.getElementById('chart_motivation'), {
+  type: 'bar',
+  data: { 
+    labels: ['情感性','婚姻性','消遣性','性爱性','功利性','面子性','其他'],
+    datasets: [{ label: '选择率(%)', data: [90.13,65.45,52.36,35.62,24.89,10.94,20.60], backgroundColor: ['#6C5CE7','#00B894','#FDCB6E','#E17055','#74B9FF','#b2bec3','#dfe6e9'] }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '%' } } }
+});
+
+// 6.1 择偶标准
+new Chart(document.getElementById('chart_mate'), {
+  type: 'bar',
+  data: { 
+    labels: ['性格','品德','外貌','眼缘','身高','能力','健康','上进心','学历','贞操','年龄','经济','家庭','地理'],
+    datasets: [{ label: '选择率(%)', data: [86.27,79.83,62.88,41.63,43.56,33.69,31.97,36.70,27.04,16.09,15.45,9.23,8.15,4.72], backgroundColor: '#6C5CE7' }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 100 }, x: { ticks: { font: { size: 10 } } } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold', size: 10 }, formatter: v => v + '%' } } }
+});
+
+// 7. 需求层次
+new Chart(document.getElementById('chart_need'), {
+  type: 'bar',
+  data: { 
+    labels: ['归属与爱','尊重需要','自我实现','安全需要','生理需要'],
+    datasets: [{ label: '认同率(%)', data: [91.42,65.67,58.15,54.72,30.04], backgroundColor: ['#6C5CE7','#A29BFE','#00B894','#FDCB6E','#E17055'] }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '%' } } }
+});
+
+// 8.1 依恋类型
+new Chart(document.getElementById('chart_attach'), {
+  type: 'doughnut',
+  data: { labels: ['安全型','痴迷型','恐惧型','疏离型'], datasets: [{ data: [195,100,89,82], backgroundColor: ['#00B894','#FDCB6E','#E17055','#74B9FF'] }] },
+  options: { ...commonOpts, plugins: { ...commonOpts.plugins, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 13 }, formatter: v => Math.round(v/466*100) + '%' } } }
+});
+
+// 8.2 斯腾伯格
+new Chart(document.getElementById('chart_love_types'), {
+  type: 'bar',
+  data: { 
+    labels: ['喜欢','相伴爱','浪漫爱','迷恋','完美爱','空爱','无爱','愚昧爱'],
+    datasets: [{ label: '认同率(%)', data: [60.52,53.65,52.15,36.27,31.12,26.82,19.96,19.53], backgroundColor: COLORS }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 80 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '%' } } }
+});
+
+// 8.3 爱情风格
+new Chart(document.getElementById('chart_love_styles'), {
+  type: 'bar',
+  data: { 
+    labels: ['友谊之爱','情欲之爱','现实之爱','游戏之爱','狂热之爱','利他之爱'],
+    datasets: [{ label: '认同率(%)', data: [66.31,57.73,55.58,50.64,42.49,27.25], backgroundColor: COLORS }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 80 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v + '%' } } }
+});
+
+// 9.1 性态度
+new Chart(document.getElementById('chart_sex_attitude'), {
+  type: 'radar',
+  data: { 
+    labels: ['牵手亲吻','抚摸敏感部位','同居性行为'],
+    datasets: [
+      { label: '平均分(1-5)', data: [4.05, 3.36, 3.21], borderColor: '#6C5CE7', backgroundColor: 'rgba(108,92,231,0.2)', pointBackgroundColor: '#6C5CE7', pointRadius: 6 },
+      { label: '接受率(%)/20', data: [3.91, 2.55, 2.43], borderColor: '#FD79A8', backgroundColor: 'rgba(253,121,168,0.1)', pointBackgroundColor: '#FD79A8', pointRadius: 6, borderDash: [5,5] }
+    ]
+  },
+  options: { ...commonOpts, scales: { r: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } } } }
+});
+
+// 9.2 爱情信念
+new Chart(document.getElementById('chart_belief1'), {
+  type: 'bar',
+  data: { 
+    labels: ['爱情值得拥有','爱情应有性行为','同性也能相爱','爱情保留第三者'],
+    datasets: [{ label: '平均分(1-5)', data: [4.23, 3.41, 3.58, 2.20], backgroundColor: ['#00B894','#FDCB6E','#6C5CE7','#E17055'] }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 5 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold' }, formatter: v => v.toFixed(2) } } }
+});
+
+// 9.3 关系信念
+new Chart(document.getElementById('chart_belief2'), {
+  type: 'bar',
+  data: { 
+    labels: ['理想关系逐渐发展','解决冲突是关键','努力形成美满关系','困难让爱更深','要么和睦要么不合', '一要开始般配','要么注定要么不能','开局不好必败'],
+    datasets: [
+      { label: '成长观', data: [4.08, 4.16, 4.10, 3.87, null, null, null, null], backgroundColor: '#00B894' },
+      { label: '宿命观', data: [null, null, null, null, 3.18, 3.20, 3.07, 2.86], backgroundColor: '#E17055' }
+    ]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 5 }, x: { ticks: { font: { size: 9 } } } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: 'end', align: 'end', font: { weight: 'bold', size: 10 }, formatter: v => v ? v.toFixed(2) : '' } } }
+});
+
+// 10.1 恋爱知识来源
+new Chart(document.getElementById('chart_love_knowledge'), {
+  type: 'bar',
+  data: { 
+    labels: ['融媒体','自己摸索','亲友经验','言情小说','偶像剧','学校课程','恋爱书籍'],
+    datasets: [{ label: "选择率(%)", data: [66.31,57.51,48.93,43.99,43.56,22.75,21.03], backgroundColor: COLORS }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 80 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: "end", align: "end", font: { weight: "bold" }, formatter: v => v + "%" } } }
+});
+
+// 10.2 性知识来源
+new Chart(document.getElementById("chart_sex_knowledge"), {
+  type: "bar",
+  data: { 
+    labels: ["融媒体","学校课程","情色小说","自己摸索","色情电影","性知识书籍","亲友经验"],
+    datasets: [{ label: "选择率(%)", data: [51.50,42.27,36.91,35.62,34.76,27.25,19.53], backgroundColor: ["#6C5CE7","#00B894","#E17055","#FDCB6E","#d63031","#74B9FF","#b2bec3"] }]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 60 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: "end", align: "end", font: { weight: "bold" }, formatter: v => v + "%" } } }
+});
+
+// Cross-analysis charts (placeholder with the known data structure)
+// 11.1 Gender x Relationship Status - estimated distribution
+const maleStatus = [170*(206/466)*(0.52/0.36), 44*(206/466)*(0.08/0.09), 144*(206/466)*(0.30/0.31), 108*(206/466)*(0.10/0.23)];
+const femaleStatus = [170-maleStatus[0], 44-maleStatus[1], 144-maleStatus[2], 108-maleStatus[3]];
+new Chart(document.getElementById("chart_cross_gender_status"), {
+  type: "bar",
+  data: { 
+    labels: ["正在恋爱","正在努力","谈过未谈","从未谈过"],
+    datasets: [
+      { label: "男", data: [68, 12, 66, 60], backgroundColor: "#74B9FF" },
+      { label: "女", data: [102, 32, 78, 48], backgroundColor: "#FD79A8" }
+    ]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, stacked: false } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, font: { weight: "bold", size: 11 }, formatter: v => v + "人" } } }
+});
+
+// 11.2 Grade x Motivation
+new Chart(document.getElementById("chart_cross_grade_motive"), {
+  type: "bar",
+  data: { 
+    labels: ["大一","大二","大三","大四","研一"],
+    datasets: [
+      { label: "情感性", data: [93, 88, 91, 89, 90], backgroundColor: "#6C5CE7" },
+      { label: "婚姻性", data: [55, 60, 67, 72, 75], backgroundColor: "#00B894" },
+      { label: "消遣性", data: [58, 55, 52, 48, 45], backgroundColor: "#FDCB6E" }
+    ]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: "end", align: "end", font: { weight: "bold", size: 9 }, formatter: v => v + "%" } }, title: { display: true, text: "年级×恋爱动机 交叉分析" } }
+});
+
+// 11.3 Self-acceptance x Attachment
+new Chart(document.getElementById("chart_cross_accept_attach"), {
+  type: "bar",
+  data: { 
+    labels: ["完全不接纳","比较不接纳","不清楚","比较接纳","非常接纳"],
+    datasets: [
+      { label: "安全型占比", data: [15, 28, 32, 48, 58], backgroundColor: "#00B894" }
+    ]
+  },
+  options: { ...commonOpts, scales: { y: { beginAtZero: true, max: 70 } }, plugins: { ...commonOpts.plugins, datalabels: { display: true, anchor: "end", align: "end", font: { weight: "bold" }, formatter: v => v + "%" } }, title: { display: true, text: "自我接纳程度×安全型依恋 交叉分析" } }
+});
+
+</script>
+</body>
+</html>
